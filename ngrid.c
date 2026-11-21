@@ -1,5 +1,6 @@
 #include <ncurses.h>
 #include <stdlib.h>
+#include "constants.h"
 
 int main()
 {
@@ -11,21 +12,18 @@ int main()
 
     init_pair(1, COLOR_GREEN, COLOR_GREEN);
     init_pair(2, COLOR_WHITE, COLOR_WHITE);
-
-    int row = 20;
-    int col = 20; 
     
     int h = 2;
     int w = 4;
-    int totalh = row * h;
-    int totalw = col * w;
+    int totalh = BOARD_ROWS * h;
+    int totalw = BOARD_COLS * w;
 
     int sx = (COLS - totalw) / 2;
     int sy = (LINES - totalh) / 2;
 
-    for(int y = 0; y < row; y++)
+    for(int y = 0; y < BOARD_ROWS; y++)
     {
-        for(int x = 0; x < col; x++)
+        for(int x = 0; x < BOARD_COLS; x++)
         {
             int pair = ((y + x) % 2 == 0) ? 1 : 2;
             attron(COLOR_PAIR(pair));
