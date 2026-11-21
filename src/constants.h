@@ -9,14 +9,12 @@
 
 #define MAX_SNAKE_LENGTH 100
 
-typedef struct
-{
+typedef struct {
     int row;
     int col;
 } Position;
 
-typedef enum
-{
+typedef enum {
     UP,
     DOWN,
     LEFT,
