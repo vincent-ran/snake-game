@@ -1,17 +1,24 @@
 #ifndef FOOD_H
 #define FOOD_H
 
-#include "constants.h"
+#include <stdbool.h>
 
-typedef struct
-{
+#include "constants.h"
+#include "snake.h"
+
+typedef struct {
     Position position;
 } Food;
 
-void spawnFood();
+void spawnFood(Food *food, Snake *snake);
 
-Position getFoodPosition();
+Position getFoodPosition(Food *food);
 
-void drawFood();
+bool checkFoodCollision(
+    Food *food,
+    Snake *snake
+);
+
+void drawFood(Food *food);
 
 #endif
