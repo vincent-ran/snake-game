@@ -132,3 +132,10 @@ bool checkWallCollision(Snake *snake) {
 bool checkLossCondition(Snake *snake) {
     return checkSelfCollision(snake) || checkWallCollision(snake);
 }
+
+/*
+    Render snake on the board. 
+*/
+void drawSnake(Snake *snake) {
+
+}

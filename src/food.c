@@ -53,6 +53,9 @@ bool checkFoodCollision(Food *food, Snake *snake) {
     return (head.row == food->position.row && head.col == food->position.col);
 }
 
+/*
+    Render food on the board. 
+*/
 void drawFood(Food *food) {
 
 }
