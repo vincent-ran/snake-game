@@ -7,6 +7,12 @@ int main() {
     Snake snake;
     initializeSnake(&snake);
 
+    /* Test wall collision*/
+    printf("Collision: %s\n", checkWallCollision(&snake)?"true":"false");
+    snake.body[0].row = -1;
+    printf("Collision: %s\n", checkWallCollision(&snake)?"true":"false");
+
+    /* Test movement and growth
     // Print its original state
     printf("Length: %d\n", snake.length);
     Position head = getHeadPosition(&snake);
@@ -20,6 +26,14 @@ int main() {
     // Simulate snake growing by eating food and print state
     growSnake(&snake);
     printf("Length After Growth: %d\n", snake.length);
+    */
+
+    // eventual gameplay loop
+    /*
+    if(checkLossCondition(&snake)){
+        gameOver = true;
+    }
+    */
 
     return 0;
 }

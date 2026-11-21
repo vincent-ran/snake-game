@@ -14,14 +14,19 @@ typedef struct {
 
 void initializeSnake(Snake *snake);
 
+Position getHeadPosition(Snake *snake);
+
+void setDirection(Snake *snake, Direction newDirection);
+
 void moveSnake(Snake *snake);
 
 void growSnake(Snake *snake);
 
-void setDirection(Snake *snake, Direction newDirection);
-
-Position getHeadPosition(Snake *snake);
-
 bool checkSelfCollision(Snake *snake);
+
+bool checkWallCollision(Snake *snake);
+
+bool checkLossCondition(Snake *snake);
+
 
 #endif

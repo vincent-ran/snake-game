@@ -22,6 +22,32 @@ void initializeSnake(Snake *snake) {
 }
 
 /*
+    Returns the current position of the snake's head.
+*/
+Position getHeadPosition(Snake *snake) {
+    return snake->body[0];
+}
+
+/*
+    Updates the snake's direction while preventing reversal.
+*/
+void setDirection(Snake *snake, Direction newDirection) {
+    if (snake->direction == UP && newDirection == DOWN)
+        return;
+
+    if (snake->direction == DOWN && newDirection == UP)
+        return;
+
+    if (snake->direction == LEFT && newDirection == RIGHT)
+        return;
+
+    if (snake->direction == RIGHT && newDirection == LEFT)
+        return;
+
+    snake->direction = newDirection;
+}
+
+/*
     Moves the snake by one cell in its current direction.
 */
 void moveSnake(Snake *snake) {
@@ -52,25 +78,6 @@ void moveSnake(Snake *snake) {
 }
 
 /*
-    Updates the snake's direction while preventing reversal.
-*/
-void setDirection(Snake *snake, Direction newDirection) {
-    if (snake->direction == UP && newDirection == DOWN)
-        return;
-
-    if (snake->direction == DOWN && newDirection == UP)
-        return;
-
-    if (snake->direction == LEFT && newDirection == RIGHT)
-        return;
-
-    if (snake->direction == RIGHT && newDirection == LEFT)
-        return;
-
-    snake->direction = newDirection;
-}
-
-/*
     Increase the snake's length by one segment.
 */
 void growSnake(Snake *snake) {
@@ -98,9 +105,17 @@ bool checkSelfCollision(Snake *snake) {
     return false;
 }
 
-/*
-    Returns the current position of the snake's head.
-*/
-Position getHeadPosition(Snake *snake) {
-    return snake->body[0];
+bool checkWallCollision(Snake *snake) {
+    Position head = getHeadPosition(snake);
+
+    return (
+        head.row < 0 ||
+        head.row >= BOARD_ROWS ||
+        head.col < 0 ||
+        head.col >= BOARD_COLS
+    );
+}
+
+bool checkLossCondition(Snake *snake) {
+    return checkSelfCollision(snake) || checkWallCollision(snake);
 }
