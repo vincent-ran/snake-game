@@ -129,14 +129,14 @@ bool checkWallCollision(Snake *snake) {
 /*
     Check whether the snake has made a collision to end game.
 */
-bool checkLossCondition(Snake *snake) {
+bool checkLoss(Snake *snake) {
     return checkSelfCollision(snake) || checkWallCollision(snake);
 }
 
 /*
     Check whether the snake is half the perimeter len for a win.
 */
-bool checkWinCondition(Snake *snake) {
+bool checkWin(Snake *snake) {
     int pitPerimeter = 2 * (BOARD_ROWS + BOARD_COLS);
 
     return snake->length >= pitPerimeter / 2;

@@ -9,18 +9,22 @@
 /* Test of snake logic without graphics */
 int main() {
     srand(time(NULL)); // ensures food is generated randomly
+    bool gameOver = false;
+    bool gameWon = false;
 
-    // Init the snake
+    // Init the snake and food
     Snake snake;
+    Food food;
+
     initializeSnake(&snake);
+    spawnFood(&food, &snake)
 
     /* Test win condition
     snake.length = 40;
     printf("Win: %s\n", checkWinCondition(&snake)?"true":"false");
     */
-    
+
     /* Test food generation 
-    Food food;
     spawnFood(&food,&snake);
     printf("Food: %d %d\n", food.position.row, food.position.col);
     */
@@ -59,34 +63,45 @@ int main() {
 
     // GAMEPLAY LOOP
     /*
-    while(!gameOver){
+    while(!gameOver && !gameWon){
 
         int ch = getch();
 
         switch(ch) {
             case KEY_UP:
-                setDirection(&snake, UP)
+                setDirection(&snake, UP);
             case KEY_DOWN:
-                setDirection(&snake, DOWN)
-            case KEY_UP:
-                setDirection(&snake, LEFT)
-            case KEY_UP:
-                setDirection(&snake, RIGHT)
+                setDirection(&snake, DOWN);
+            case KEY_LEFT:
+                setDirection(&snake, LEFT);
+            case KEY_RIGHT:
+                setDirection(&snake, RIGHT);
         }
 
+        // Move snake one step
         moveSnake(&snake);
         
+        // Check if food ate
         if(checkFoodCollision(&food, &snake)) {
             growSnake(&snake);
         }
 
-        gameOver = checkLossCondition(&snake);
+        // Update game state
+        gameOver = checkLoss(&snake);
+        gameWon = checkWin(&snake);
 
-        // Draw board
-        // Draw food at an interval
-        // Draw snake
+        // Clear previous frame
+        clear();
 
-        // Control game speed
+        // Draw game again
+        drawBoard();
+        drawFood(&food);s
+        drawSnake(&snake);
+
+        refresh();
+
+        // Maintain constant movement speed
+        napms(150);
     }
     */
 

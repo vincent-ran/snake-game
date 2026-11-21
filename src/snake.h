@@ -31,9 +31,9 @@ bool checkSelfCollision(Snake *snake);
 
 bool checkWallCollision(Snake *snake);
 
-bool checkLossCondition(Snake *snake);
+bool checkLoss(Snake *snake);
 
-bool checkWinCondition(Snake *snake);
+bool checkWin(Snake *snake);
 
 void drawSnake(Snake *snake);
 
