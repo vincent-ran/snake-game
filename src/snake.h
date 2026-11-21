@@ -33,6 +33,8 @@ bool checkWallCollision(Snake *snake);
 
 bool checkLossCondition(Snake *snake);
 
+bool checkWinCondition(Snake *snake);
+
 void drawSnake(Snake *snake);
 
 #endif

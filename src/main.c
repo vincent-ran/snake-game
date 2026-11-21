@@ -14,12 +14,17 @@ int main() {
     Snake snake;
     initializeSnake(&snake);
 
+    /* Test win condition
+    snake.length = 40;
+    printf("Win: %s\n", checkWinCondition(&snake)?"true":"false");
+    */
+    
     /* Test food generation 
     Food food;
     spawnFood(&food,&snake);
     printf("Food: %d %d\n", food.position.row, food.position.col);
     */
-    
+
     /* Test growth
     food.position = getHeadPosition(&snake);
     printf("Food: %d %d\n", food.position.row, food.position.col);

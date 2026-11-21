@@ -134,6 +134,15 @@ bool checkLossCondition(Snake *snake) {
 }
 
 /*
+    Check whether the snake is half the perimeter len for a win.
+*/
+bool checkWinCondition(Snake *snake) {
+    int pitPerimeter = 2 * (BOARD_ROWS + BOARD_COLS);
+
+    return snake->length >= pitPerimeter / 2;
+}
+
+/*
     Render snake on the board. 
 */
 void drawSnake(Snake *snake) {
