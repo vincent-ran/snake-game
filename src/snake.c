@@ -1,3 +1,10 @@
+/*
+ * Author: vincent-ran
+ * File: snake.c
+ * Purpose: Implements snake initialization, movement,
+ * growth, position tracking, and collision detection logic.
+ */
+
 #include "snake.h"
 
 /*
@@ -105,6 +112,9 @@ bool checkSelfCollision(Snake *snake) {
     return false;
 }
 
+/*
+    Check whether the snake's head has collided with the bounds of th pit.
+*/
 bool checkWallCollision(Snake *snake) {
     Position head = getHeadPosition(snake);
 
@@ -116,6 +126,9 @@ bool checkWallCollision(Snake *snake) {
     );
 }
 
+/*
+    Check whether the snake has made a collision to end game.
+*/
 bool checkLossCondition(Snake *snake) {
     return checkSelfCollision(snake) || checkWallCollision(snake);
 }

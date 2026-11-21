@@ -1,3 +1,10 @@
+/*
+* Author: vincent-ran
+* File: snake.h
+* Purpose: Declares the Snake data structure and
+* related movement, growth, and collision functions.
+*/
+
 #ifndef SNAKE_H
 #define SNAKE_H
 
@@ -6,9 +13,7 @@
 
 typedef struct {
     Position body[MAX_SNAKE_LENGTH];
-
     int length;
-
     Direction direction;
 } Snake;
 

@@ -1,3 +1,10 @@
+/*
+ * Author: vincent-ran
+ * File: food.h
+ * Purpose: Declares food-related data structures and
+ * functions used by the game.
+ */
+
 #ifndef FOOD_H
 #define FOOD_H
 
@@ -14,10 +21,7 @@ void spawnFood(Food *food, Snake *snake);
 
 Position getFoodPosition(Food *food);
 
-bool checkFoodCollision(
-    Food *food,
-    Snake *snake
-);
+bool checkFoodCollision(Food *food, Snake *snake);
 
 void drawFood(Food *food);
 
