@@ -14,6 +14,7 @@ int main()
 
     init_pair(3, COLOR_GREEN, COLOR_BLACK);
     init_pair(4, COLOR_WHITE, COLOR_BLACK);
+    init_pair(5, COLOR_RED, COLOR_BLACK);
 
 
     const char *title[] = {
@@ -29,7 +30,8 @@ int main()
     int y = (LINES - block) / 2;
     attron(COLOR_PAIR(3) | A_BOLD);
 
-    for (int i = 0; i < line; i++) {
+    for(int i = 0; i < line; i++)
+    {
         mvprintw(y + i, (COLS - w) / 2, "%s", title[i]);
     }
     attroff(COLOR_PAIR(3) | A_BOLD);
@@ -49,8 +51,34 @@ int main()
     clear();
     refresh();
     drawBoard();
+    refresh();
 
-    getch();
+    while(1)
+    {
+        int q = getch();
+        if(q == 'q' || q == 'Q')
+        {
+            clear();
+
+            const char *go = "GAME OVER";
+            const char *exit = "Press any key to exit";
+            int gy = LINES / 2;
+
+            attron(COLOR_PAIR(5) | A_BOLD);
+            mvprintw(gy - 1, (COLS - (int)strlen(go)) / 2, "%s", go);
+            attroff(COLOR_PAIR(5) | A_BOLD);
+
+            attron(COLOR_PAIR(4) | A_BOLD);
+            mvprintw(gy + 1, (COLS - (int)strlen(exit)) / 2, "%s", exit);
+            attroff(COLOR_PAIR(4) | A_BOLD);
+
+            refresh();
+            getch();
+            break;
+        }
+    }
+
     endwin();
     return 0;
 }
+
