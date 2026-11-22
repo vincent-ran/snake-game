@@ -12,6 +12,9 @@
     The snake begins at length 3 and moves right by default.
 */
 void initializeSnake(Snake *snake) {
+
+    init_pair(8, COLOR_BLACK, COLOR_YELLOW);
+    init_pair(9, COLOR_BLUE, COLOR_BLUE);
     // Assignment requires an initial snake length of 3.
     snake->length = 3;
     snake->direction = RIGHT;
@@ -145,6 +148,41 @@ bool checkWin(Snake *snake) {
 /*
     Render snake on the board. 
 */
-void drawSnake(Snake *snake) {
+void drawSnake(Snake *snake)
+{
+    int theight = BOARD_ROWS * CELL_HEIGHT;
+    int twidth = BOARD_COLS * CELL_WIDTH;
+    int boardy = (LINES - theight) / 2;
+    int boardx = (COLS - twidth) / 2;
+    int mid = CELL_HEIGHT / 2;
 
+    for(int i = snake->length - 1; i >= 0; i--)
+    {
+        Position s = snake->body[i];
+
+        if(s.row < 0 || s.row >= BOARD_ROWS || s.col < 0 || s.col >= BOARD_COLS)
+        {
+            continue;
+        }
+
+        int ishead = (i == 0);
+        int pair = ishead ? 8 : 9;
+
+        attron(COLOR_PAIR(pair) | A_BOLD);
+        for(int h = 0; h < CELL_HEIGHT; h++)
+        {
+            int y = boardy + (s.row * CELL_HEIGHT) + h;
+            int x = boardx + (s.col * CELL_WIDTH);
+
+            if(ishead && h == mid)
+            {
+                mvprintw(y, x, "   ");
+            }
+            else
+            {
+                mvprintw(draw_y, draw_x, "    ");
+            }
+        }
+        attroff(COLOR_PAIR(pair) | A_BOLD);
+    }
 }
