@@ -8,6 +8,10 @@
 #include <stdlib.h>
 #include "food.h"
 
+void initializeFood()
+{
+    init_pair(10, COLOR_RED, COLOR_BLACK)
+}
 /*
     Private helper to check if food spawned on snake.
 */
@@ -58,4 +62,23 @@ bool checkFoodCollision(Food *food, Snake *snake) {
 */
 void drawFood(Food *food) {
 
+    int row = food->position.row;
+    int col = food->position.col;
+    if(row < 0 || row >= BOARD_ROWS || col < 0 || col >= BOARD_COLS)
+    {
+        return;
+    }
+
+    int theight = BOARD_ROWS * CELL_HEIGHT;
+    int twidth = BOARD_COLS * CELL_WIDTH;
+    int boady = (LINES - theight) / 2;
+    int boardx = (COLS - twidth) / 2;
+    int mid = CELL_HEIGHT / 2;
+
+    int y = boardy + (row * CELL_HEIGHT) + mid;
+    int x = boardx + (col * CELL_WIDTH);
+
+    attron(COLOR_PAIR(10));
+    mvprintw(y, x, "  ● ");
+    attroff(COLOR_PAIR(10));
 }
