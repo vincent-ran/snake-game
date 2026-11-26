@@ -1,4 +1,4 @@
-#include "portals.h"
+#include "portal.h"
 #include <ncurses.h>
 #include <stdlib.h>
 
@@ -11,7 +11,7 @@ static int initial(Position a, Position b)
 void initializePortals()
 {
     init_pair(6, COLOR_BLACK, COLOR_CYAN);
-    init_pair(7, COLOR_BLACK, COLOR_PINK);
+    init_pair(7, COLOR_BLACK, COLOR_MAGENTA);
 
     curr.portalA.row = rand() % BOARD_ROWS;
     curr.portalA.col = rand() % BOARD_COLS;
@@ -19,7 +19,7 @@ void initializePortals()
     do{
         curr.portalB.row = rand() % BOARD_ROWS;
         curr.portalB.col = rand() % BOARD_COLS;
-    }while(samePosition(curr.portalA, curr.portalB));
+    }while(initial(curr.portalA, curr.portalB));
 }
 
 void drawPortals()
