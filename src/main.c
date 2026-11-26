@@ -37,6 +37,7 @@ int main() {
 
     /*
      * ==========
+     * Author: 123arrowgirl
      * TITLE SCREEN
      * ==========
      */
@@ -95,6 +96,7 @@ int main() {
 
     /*
      * ==========
+     * Author: vincent-ran
      * GAME SETUP
      * ==========
      */
@@ -115,6 +117,7 @@ int main() {
 
     /*
      * ==========
+     * Author: vincent-ran
      * GAME LOOP
      * ==========
      */
@@ -183,11 +186,9 @@ int main() {
          * Game state
          */
 
-        gameOver =
-            checkLoss(&snake);
+        gameOver = checkLoss(&snake);
 
-        gameWon =
-            checkWin(&snake);
+        gameWon = checkWin(&snake);
 
         /*
          * Render frame
@@ -214,6 +215,7 @@ int main() {
 
     /*
      * ==========
+     * Author: 123arrowgirl
      * END SCREEN
      * ==========
      */
