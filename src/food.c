@@ -79,6 +79,7 @@ void drawFood(Food *food) {
     int x = boardx + (col * CELL_WIDTH);
 
     attron(COLOR_PAIR(10));
+    mvprintw(y-1,x, "    ");
     mvprintw(y, x, "    ");
     attroff(COLOR_PAIR(10));
 }
