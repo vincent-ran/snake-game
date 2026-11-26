@@ -1,3 +1,9 @@
+/*
+ * Author: vincent-ran
+ * File: logic_test.c
+ * Purpose: Test main logic
+ */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
