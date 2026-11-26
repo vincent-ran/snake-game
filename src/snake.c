@@ -176,14 +176,8 @@ void drawSnake(Snake *snake)
             int y = boardy + (s.row * CELL_HEIGHT) + h;
             int x = boardx + (s.col * CELL_WIDTH);
 
-            if(ishead && h == mid)
-            {
-                mvprintw(y, x, "    ");
-            }
-            else
-            {
-                mvprintw(y, x, "    ");
-            }
+            mvprintw(y, x, "    ");
+            
         }
         attroff(COLOR_PAIR(pair) | A_BOLD);
     }

@@ -5,8 +5,9 @@
  * rendering of the snake pit grid.
  */
 
-#include "board.h"
 #include <ncurses.h>
+
+#include "board.h"
 
 void initializeBoard(void)
 {
@@ -16,8 +17,8 @@ void initializeBoard(void)
 
 void drawBoard(void)
 {
-    int totalh = BOARD_ROWS * SQUARE_H;
-    int totalw = BOARD_COLS * SQUARE_W;
+    int totalh = BOARD_ROWS * CELL_HEIGHT;
+    int totalw = BOARD_COLS * CELL_WIDTH;
 
     int sx = (COLS - totalw) / 2;
     int sy = (LINES - totalh) / 2;
@@ -28,9 +29,9 @@ void drawBoard(void)
         {
             int pair = ((y + x) % 2 == 0) ? 1 : 2;
             attron(COLOR_PAIR(pair));
-            for(int h = 0; h < SQUARE_H; h++)
+            for(int h = 0; h < CELL_HEIGHT; h++)
             {
-                mvprintw(sy + (y * SQUARE_H) + h, sx + (x * SQUARE_W), "    ");
+                mvprintw(sy + (y * CELL_HEIGHT) + h, sx + (x * CELL_WIDTH), "    ");
             }
             attroff(COLOR_PAIR(pair));
         }

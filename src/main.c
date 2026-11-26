@@ -50,9 +50,9 @@ int main() {
     };
     int lineCount = 5;
     int titleWidth = strlen(title[0]);
-    int TotalHeight = lineCount + 5;
+    int totalHeight = lineCount + 5;
     
-    int startY = (LINES - TotalHeight) / 2;
+    int startY = (LINES - totalHeight) / 2;
 
     attron(COLOR_PAIR(3) | A_BOLD);
 
