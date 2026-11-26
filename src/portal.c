@@ -1,3 +1,10 @@
+/*
+ * Author: 123arrowgirl
+ * File: portal.c
+ * Purpose: Implements portal generation, rendering,
+ * portal detection, and teleportation mechanics.
+ */
+
 #include "portal.h"
 #include <ncurses.h>
 #include <stdlib.h>

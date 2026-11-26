@@ -1,3 +1,10 @@
+/*
+* Author: vincent-ran
+* File: constants.h
+* Purpose: Defines shared constants, data types,
+* and directions used throughout the game.
+*/
+
 #ifndef CONSTANTS_H
 #define CONSTANTS_H
 

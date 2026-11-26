@@ -2,7 +2,8 @@
 * Author: vincent-ran
 * File: snake.h
 * Purpose: Declares the Snake data structure and
-* related movement, growth, and collision functions.
+ * related movement, growth, rendering, and
+ * collision-detection functions.
 */
 
 #ifndef SNAKE_H

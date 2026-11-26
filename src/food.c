@@ -1,8 +1,8 @@
 /*
- * Author: vincent-ran
+ * Main Author: vincent-ran
  * File: food.c
- * Purpose: Implements food spawning, food collision
- * detection, and food rendering functionality.
+ * Purpose: Implements food spawning, rendering,
+ * and food collision detection functionality.
  */
 
 #include <stdlib.h>
@@ -57,6 +57,7 @@ bool checkFoodCollision(Food *food, Snake *snake) {
 }
 
 /*
+    Author: 123arrowgirl
     Render food on the board. 
 */
 void drawFood(Food *food) {

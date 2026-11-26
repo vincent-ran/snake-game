@@ -1,8 +1,9 @@
 /*
- * Author: vincent-ran
+ * Main Author: vincent-ran
  * File: snake.c
- * Purpose: Implements snake initialization, movement,
- * growth, position tracking, and collision detection logic.
+ * Purpose: Implements snake initialization,
+ * movement, growth, rendering, position tracking,
+ * and collision detection logic.
  */
 
 #include "snake.h"
@@ -146,6 +147,7 @@ bool checkWin(Snake *snake) {
 }
 
 /*
+    Author: 123arrowgirl
     Render snake on the board. 
 */
 void drawSnake(Snake *snake)

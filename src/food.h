@@ -1,8 +1,9 @@
 /*
  * Author: vincent-ran
  * File: food.h
- * Purpose: Declares food-related data structures and
- * functions used by the game.
+ * Purpose: Declares food-related data structures
+ * and functions used for spawning, rendering,
+ * and collision detection.
  */
 
 #ifndef FOOD_H

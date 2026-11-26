@@ -1,3 +1,12 @@
+/*
+ * Primary Author: vincent-ran
+ * Secondary Author: 123arrowgirl
+ * File: main.c
+ * Purpose: Controls game initialization,
+ * input handling, game-loop execution,
+ * rendering, and win/loss state management.
+ */
+
 #include <ncurses.h>
 #include <stdlib.h>
 #include <string.h>

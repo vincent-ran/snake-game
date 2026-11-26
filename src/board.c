@@ -1,3 +1,10 @@
+/*
+ * Author: 123arrowgirl
+ * File: board.c
+ * Purpose: Implements board initialization and
+ * rendering of the snake pit grid.
+ */
+
 #include "board.h"
 #include <ncurses.h>
 
