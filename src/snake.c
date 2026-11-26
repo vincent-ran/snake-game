@@ -176,11 +176,11 @@ void drawSnake(Snake *snake)
 
             if(ishead && h == mid)
             {
-                mvprintw(y, x, "   ");
+                mvprintw(y, x, "    ");
             }
             else
             {
-                mvprintw(draw_y, draw_x, "    ");
+                mvprintw(y, x, "    ");
             }
         }
         attroff(COLOR_PAIR(pair) | A_BOLD);

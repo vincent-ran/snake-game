@@ -9,6 +9,7 @@
 #define SNAKE_H
 
 #include <stdbool.h>
+#include <ncurses.h>
 #include "constants.h"
 
 typedef struct {
