@@ -9,7 +9,7 @@
 #include "food.h"
 
 void initializeFood() {
-    init_pair(10, COLOR_RED, COLOR_BLACK);
+    init_pair(10, COLOR_RED, COLOR_RED);
 }
 /*
     Private helper to check if food spawned on snake.
@@ -79,6 +79,6 @@ void drawFood(Food *food) {
     int x = boardx + (col * CELL_WIDTH);
 
     attron(COLOR_PAIR(10));
-    mvprintw(y, x, "  ● ");
+    mvprintw(y, x, "    ");
     attroff(COLOR_PAIR(10));
 }
