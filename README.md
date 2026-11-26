@@ -90,8 +90,12 @@ src/
 ├── portal.h
 ├── snake.c
 └── snake.h
+test/
+├── grid.c
+├── logic_test.c
+└── ngrid.h
 ```
-> The files in test/ are for development troubleshooting
+**Note:** The files in test/ were used during development for debugging, experimentation, and component testing. They are not required for normal gameplay execution.
 
 ### Module Responsibilities
 

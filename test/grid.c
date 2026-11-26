@@ -1,3 +1,11 @@
+/*
+* DEVELOPMENT TEST FILE
+*
+* Purpose: Used for troubleshooting and verifying
+* individual game components during development.
+* This file is not part of the final game executable.
+*/
+
 #include <stdio.h>
 
 int main()
