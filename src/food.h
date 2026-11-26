@@ -9,6 +9,7 @@
 #define FOOD_H
 
 #include <stdbool.h>
+#include <ncurses.h>
 
 #include "constants.h"
 #include "snake.h"
@@ -16,6 +17,8 @@
 typedef struct {
     Position position;
 } Food;
+
+void initializeFood();
 
 void spawnFood(Food *food, Snake *snake);
 
