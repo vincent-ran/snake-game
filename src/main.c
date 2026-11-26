@@ -1,21 +1,36 @@
-#include "board.h"
 #include <ncurses.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
+#include <stdbool.h>
 
-int main()
-{
+#include "board.h"
+#include "snake.h"
+#include "food.h"
+#include "portal.h"
+
+int main() {
     initscr();
+    keypad(stdscr, TRUE);
+    nodelay(stdscr, TRUE);
     start_color();
     cbreak();
     noecho();
     curs_set(0);
+
     initializeBoard();
 
     init_pair(3, COLOR_GREEN, COLOR_BLACK);
     init_pair(4, COLOR_WHITE, COLOR_BLACK);
     init_pair(5, COLOR_RED, COLOR_BLACK);
 
+    srand(time(NULL));
+
+    /*
+     * ==========
+     * TITLE SCREEN
+     * ==========
+     */
 
     const char *title[] = {
         "  ____  _   _    _    _  _______ ",
@@ -24,170 +39,215 @@ int main()
         "  ___) | |\\  |/ ___ \\| . \\| |___ ",
         " |____/|_| \\_/_/   \\_\\_|\\_\\_____|"
     };
-    int line = 5;
-    int w = strlen(title[0]);
-    int block = line + 5;
-    int y = (LINES - block) / 2;
+    int lineCount = 5;
+    int titleWidth = strlen(title[0]);
+    int TotalHeight = lineCount + 5;
+    
+    int startY = (LINES - TotalHeight) / 2;
+
     attron(COLOR_PAIR(3) | A_BOLD);
 
-    for(int i = 0; i < line; i++)
-    {
-        mvprintw(y + i, (COLS - w) / 2, "%s", title[i]);
+    for(int i = 0; i < lineCount; i++) {
+        mvprintw(
+            startY + i,
+            (COLS - titleWidth) / 2,
+            "%s",
+            title[i]
+        );
     }
     attroff(COLOR_PAIR(3) | A_BOLD);
 
-    const char *st = "Press space to start";
-    const char *mv = "A,W,S,D to move";
+    const char *startText = "Press space to start";
+
+    const char *moveText = "W/A/S/D to move";
+
     attron(COLOR_PAIR(4) | A_BOLD);
-    mvprintw(y + line + 2, (COLS - strlen(st)) / 2, "%s", st);
-    mvprintw(y + line + 4, (COLS - strlen(mv)) / 2, "%s", mv);
+
+    mvprintw(
+        startY + lineCount + 2,
+        (COLS - strlen(startText)) / 2,
+        "%s",
+        startText);
+
+    mvprintw(startY + lineCount + 4,
+        (COLS - strlen(moveText)) / 2,
+        "%s",
+        moveText);
+
+    attroff(COLOR_PAIR(4) | A_BOLD);
+
     refresh();
 
-    int space;
-    while((space = getch()) != ' ')
-    {
+    int ch;
 
+    while((ch = getch()) != ' ')
+    {
     }
+
+    /*
+     * ==========
+     * GAME SETUP
+     * ==========
+     */
+
     clear();
-    refresh();
-    drawBoard();
-    refresh();
 
-    while(1)
-    {
-        int q = getch();
-        if(q == 'q' || q == 'Q')
-        {
-            clear();
-
-            const char *go = "GAME OVER";
-            const char *exit = "Press any key to exit";
-            int gy = LINES / 2;
-
-            attron(COLOR_PAIR(5) | A_BOLD);
-            mvprintw(gy - 1, (COLS - (int)strlen(go)) / 2, "%s", go);
-            attroff(COLOR_PAIR(5) | A_BOLD);
-
-            attron(COLOR_PAIR(4) | A_BOLD);
-            mvprintw(gy + 1, (COLS - (int)strlen(exit)) / 2, "%s", exit);
-            attroff(COLOR_PAIR(4) | A_BOLD);
-
-            refresh();
-            getch();
-            break;
-        }
-    }
-
-    endwin();
-    return 0;
-}
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
-
-#include "snake.h"
-#include "food.h"
-
-
-/* Test of snake logic without graphics */
-int main() {
-    srand(time(NULL)); // ensures food is generated randomly
-    bool gameOver = false;
-    bool gameWon = false;
-
-    // Init the snake and food
     Snake snake;
     Food food;
 
+    bool gameOver = false;
+    bool gameWon = false;
+
     initializeSnake(&snake);
-    spawnFood(&food, &snake)
+    initializeFood();
+    initializePortals();
 
-    /* Test win condition
-    snake.length = 40;
-    printf("Win: %s\n", checkWinCondition(&snake)?"true":"false");
-    */
+    spawnFood(&food, &snake);
 
-    /* Test food generation 
-    spawnFood(&food,&snake);
-    printf("Food: %d %d\n", food.position.row, food.position.col);
-    */
-
-    /* Test growth
-    food.position = getHeadPosition(&snake);
-    printf("Food: %d %d\n", food.position.row, food.position.col);
-    if(checkFoodCollision(&food, &snake)) {
-        printf("Food eaten!\n");
-        growSnake(&snake);
-        printf("Length: %d\n", snake.length);
-    }
-    */
-
-    /* Test wall collision
-    printf("Collision: %s\n", checkWallCollision(&snake)?"true":"false");
-    snake.body[0].row = -1;
-    printf("Collision: %s\n", checkWallCollision(&snake)?"true":"false");
-    */
-
-    /* Test movement and growth
-    // Print its original state
-    printf("Length: %d\n", snake.length);
-    Position head = getHeadPosition(&snake);
-    printf("Head: %d %d\n", head.row, head.col);
-
-    // Move snake and print new state
-    moveSnake(&snake);
-    head = getHeadPosition(&snake);
-    printf("After Move: %d %d\n", head.row, head.col);
-
-    // Simulate snake growing by eating food and print state
-    growSnake(&snake);
-    printf("Length After Growth: %d\n", snake.length);
-    */
-
-    // GAMEPLAY LOOP
     /*
-    while(!gameOver && !gameWon){
+     * ==========
+     * GAME LOOP
+     * ==========
+     */
 
-        int ch = getch();
+    while(!gameOver && !gameWon)
+    {
+        ch = getch();
 
-        switch(ch) {
+        switch(ch)
+        {
+            case 'w':
+            case 'W':
             case KEY_UP:
                 setDirection(&snake, UP);
+                break;
+
+            case 's':
+            case 'S':
             case KEY_DOWN:
                 setDirection(&snake, DOWN);
+                break;
+
+            case 'a':
+            case 'A':
             case KEY_LEFT:
                 setDirection(&snake, LEFT);
+                break;
+
+            case 'd':
+            case 'D':
             case KEY_RIGHT:
                 setDirection(&snake, RIGHT);
+                break;
+
+            case 'q':
+            case 'Q':
+                gameOver = true;
+                break;
         }
 
-        // Move snake one step
         moveSnake(&snake);
-        
-        // Check if food ate
-        if(checkFoodCollision(&food, &snake)) {
+
+        /*
+         * Food collision
+         */
+
+        if(checkFoodCollision(&food, &snake))
+        {
             growSnake(&snake);
+            spawnFood(&food, &snake);
         }
 
-        // Update game state
-        gameOver = checkLoss(&snake);
-        gameWon = checkWin(&snake);
+        /*
+         * Portal collision
+         */
 
-        // Clear previous frame
+        Position head = getHeadPosition(&snake);
+
+        if(isPortal(head))
+        {
+            snake.body[0] =
+                getPortalDestination(head);
+        }
+
+        /*
+         * Game state
+         */
+
+        gameOver =
+            checkLoss(&snake);
+
+        gameWon =
+            checkWin(&snake);
+
+        /*
+         * Render frame
+         */
+
         clear();
 
-        // Draw game again
         drawBoard();
-        drawFood(&food);s
+
+        drawPortals();
+
+        drawFood(&food);
+
         drawSnake(&snake);
 
         refresh();
 
-        // Maintain constant movement speed
+        /*
+         * Fixed movement timing
+         */
+
         napms(150);
     }
-    */
+
+    /*
+     * ==========
+     * END SCREEN
+     * ==========
+     */
+
+    clear();
+
+    if(gameWon)
+    {
+        attron(COLOR_PAIR(3) | A_BOLD);
+
+        mvprintw(
+            LINES / 2,
+            (COLS - 7) / 2,
+            "YOU WIN"
+        );
+
+        attroff(COLOR_PAIR(3) | A_BOLD);
+    }
+    else
+    {
+        attron(COLOR_PAIR(5) | A_BOLD);
+
+        mvprintw(
+            LINES / 2,
+            (COLS - 9) / 2,
+            "GAME OVER"
+        );
+
+        attroff(COLOR_PAIR(5) | A_BOLD);
+    }
+
+    mvprintw(
+        (LINES / 2) + 2,
+        (COLS - 21) / 2,
+        "Press any key to exit"
+    );
+
+    refresh();
+
+    nodelay(stdscr, FALSE);
+    getch();
+
+    endwin();
 
     return 0;
 }
