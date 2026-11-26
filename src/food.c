@@ -8,9 +8,8 @@
 #include <stdlib.h>
 #include "food.h"
 
-void initializeFood()
-{
-    init_pair(10, COLOR_RED, COLOR_BLACK)
+void initializeFood() {
+    init_pair(10, COLOR_RED, COLOR_BLACK);
 }
 /*
     Private helper to check if food spawned on snake.
@@ -71,7 +70,7 @@ void drawFood(Food *food) {
 
     int theight = BOARD_ROWS * CELL_HEIGHT;
     int twidth = BOARD_COLS * CELL_WIDTH;
-    int boady = (LINES - theight) / 2;
+    int boardy = (LINES - theight) / 2;
     int boardx = (COLS - twidth) / 2;
     int mid = CELL_HEIGHT / 2;
 
