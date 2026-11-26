@@ -13,10 +13,8 @@ int main()
     init_pair(1, COLOR_GREEN, COLOR_GREEN);
     init_pair(2, COLOR_WHITE, COLOR_WHITE);
     
-    int h = 2;
-    int w = 4;
-    int totalh = BOARD_ROWS * h;
-    int totalw = BOARD_COLS * w;
+    int totalh = BOARD_ROWS * CELL_HEIGHT;
+    int totalw = BOARD_COLS * CELL_WIDTH;
 
     int sx = (COLS - totalw) / 2;
     int sy = (LINES - totalh) / 2;
@@ -27,9 +25,9 @@ int main()
         {
             int pair = ((y + x) % 2 == 0) ? 1 : 2;
             attron(COLOR_PAIR(pair));
-            for(int hh = 0; hh < h; hh++)
+            for(int hh = 0; hh < CELL_HEIGHT; hh++)
             {
-                mvprintw(sy + (y * h) + hh, sx + (x * w), "    ");
+                mvprintw(sy + (y * CELL_HEIGHT) + hh, sx + (x * CELL_WIDTH), "    ");
             }
             attroff(COLOR_PAIR(pair));
         }

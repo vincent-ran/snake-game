@@ -4,16 +4,17 @@
 #define BOARD_ROWS 20
 #define BOARD_COLS 20
 
+#define CELL_HEIGHT 2
+#define CELL_WIDTH 4
+
 #define MAX_SNAKE_LENGTH 100
 
-typedef struct
-{
+typedef struct {
     int row;
     int col;
 } Position;
 
-typedef enum
-{
+typedef enum {
     UP,
     DOWN,
     LEFT,
